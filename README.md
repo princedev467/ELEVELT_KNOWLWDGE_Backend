@@ -100,6 +100,7 @@ PORT=your_port
 MONGODB_URL=your_mongodb_url
 ACCESSTOKEN_SECRET=your_accesstoken
 REFRESSTOKEN_SECRET=your_refresstoken
+SESSION_SECRET=your_session_secret
 Email=your_email
 Email_Pass=your_nodemailer_email_pass
 TWILIO_ACCSID=your_Twilio_token_access_id
