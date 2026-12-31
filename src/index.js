@@ -1,5 +1,9 @@
 
 require('dotenv').config()
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+    throw new Error('SESSION_SECRET environment variable is required');
+}
 const express = require('express');
 const app = express();
 const swaggerUi = require('swagger-ui-express');
@@ -20,7 +24,7 @@ app.use(express.urlencoded({extended:false}));
 app.use('/public',express.static('public'))
 
 app.use(express.urlencoded({extended:false}))
-app.use(require('express-session')({ secret: 'keyboard cat', resave: true, saveUninitialized: true }));
+app.use(require('express-session')({ secret: sessionSecret, resave: true, saveUninitialized: true }));
  app.use(passport.initialize());
 app.use(passport.session());
 
